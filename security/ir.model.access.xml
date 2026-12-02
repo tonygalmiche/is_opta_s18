@@ -574,13 +574,50 @@
 
     <!-- Affaire : is_frais_lignes -->
     <record id="is_frais_lignes_access"  model="ir.model.access" >
-        <field name="name">Accès complet pour tout le monde</field>
+        <field name="name">Accès complet pour tout le monde avant d'appliquer les règles (rules)</field>
         <field name="model_id"    eval="ref('model_is_frais_lignes')"/>
         <field name="group_id"    eval="ref('base.group_user')"/>
         <field name="perm_read"   eval="True"/>
         <field name="perm_write"  eval="True"/>
         <field name="perm_unlink" eval="True"/>
         <field name="perm_create" eval="True"/>
+    </record>
+    <!-- Mêmes règles que is.frais, appliquées aux lignes par frais_id -->
+    <record id="is_frais_lignes_administratif_rule" model="ir.rule">
+        <field name="name">Accès complet pour le groupe 'Administratif'</field>
+        <field name="model_id" ref="model_is_frais_lignes"/>
+        <field name="domain_force">[]</field>
+        <field name="groups" eval="[(6,0,[
+            ref('is_administratif_group'),
+        ])]"/>
+        <field name="perm_create" eval="1" />
+        <field name="perm_read"   eval="1" />
+        <field name="perm_write"  eval="1" />
+        <field name="perm_unlink" eval="1" />
+    </record>
+    <record id="is_frais_lignes_brouillon_createur_rule" model="ir.rule">
+        <field name="name">Accès complet à l'état 'Brouillon' pour le créateur</field>
+        <field name="model_id" ref="model_is_frais_lignes"/>
+        <field name="domain_force">[('frais_id.state','=','brouillon'),('frais_id.createur_id','=',user.id)]</field>
+        <field name="groups" eval="[(6,0,[
+            ref('base.group_user'),
+        ])]"/>
+        <field name="perm_create" eval="1" />
+        <field name="perm_read"   eval="1" />
+        <field name="perm_write"  eval="1" />
+        <field name="perm_unlink" eval="1" />
+    </record>
+    <record id="is_frais_lignes_consultation_rule" model="ir.rule">
+        <field name="name">Accès en consultation pour tout le monde</field>
+        <field name="model_id" ref="model_is_frais_lignes"/>
+        <field name="domain_force">[]</field>
+        <field name="groups" eval="[(6,0,[
+            ref('base.group_user'),
+        ])]"/>
+        <field name="perm_create" eval="0" />
+        <field name="perm_read"   eval="1" />
+        <field name="perm_write"  eval="0" />
+        <field name="perm_unlink" eval="0" />
     </record>
 
 
