@@ -837,5 +837,58 @@
         <field name="perm_unlink" eval="1" />
     </record>
 
+    <!-- API notes de frais : notes en brouillon au nom des consultants (createur_id),
+         modification seulement de ce qu'il a créé (create_uid) -->
+    <record id="is_api_ndf_frais_create_rule" model="ir.rule">
+        <field name="name">API notes de frais : création de notes de frais en brouillon</field>
+        <field name="model_id" ref="model_is_frais"/>
+        <field name="domain_force">[('state','=','brouillon')]</field>
+        <field name="groups" eval="[(6,0,[ref('is_api_notes_de_frais_group')])]"/>
+        <field name="perm_create" eval="1" />
+        <field name="perm_read"   eval="0" />
+        <field name="perm_write"  eval="0" />
+        <field name="perm_unlink" eval="0" />
+    </record>
+    <record id="is_api_ndf_frais_write_rule" model="ir.rule">
+        <field name="name">API notes de frais : modification et suppression de ses notes en brouillon</field>
+        <field name="model_id" ref="model_is_frais"/>
+        <field name="domain_force">[('state','=','brouillon'),('create_uid','=',user.id)]</field>
+        <field name="groups" eval="[(6,0,[ref('is_api_notes_de_frais_group')])]"/>
+        <field name="perm_create" eval="0" />
+        <field name="perm_read"   eval="0" />
+        <field name="perm_write"  eval="1" />
+        <field name="perm_unlink" eval="1" />
+    </record>
+    <record id="is_api_ndf_frais_lignes_rule" model="ir.rule">
+        <field name="name">API notes de frais : lignes de ses notes en brouillon</field>
+        <field name="model_id" ref="model_is_frais_lignes"/>
+        <field name="domain_force">[('frais_id.state','=','brouillon'),('frais_id.create_uid','=',user.id)]</field>
+        <field name="groups" eval="[(6,0,[ref('is_api_notes_de_frais_group')])]"/>
+        <field name="perm_create" eval="1" />
+        <field name="perm_read"   eval="0" />
+        <field name="perm_write"  eval="1" />
+        <field name="perm_unlink" eval="1" />
+    </record>
+    <record id="is_api_ndf_activite_create_rule" model="ir.rule">
+        <field name="name">API notes de frais : création d'activités en brouillon</field>
+        <field name="model_id" ref="model_is_activite"/>
+        <field name="domain_force">[('state','=','brouillon')]</field>
+        <field name="groups" eval="[(6,0,[ref('is_api_notes_de_frais_group')])]"/>
+        <field name="perm_create" eval="1" />
+        <field name="perm_read"   eval="0" />
+        <field name="perm_write"  eval="0" />
+        <field name="perm_unlink" eval="0" />
+    </record>
+    <record id="is_api_ndf_activite_write_rule" model="ir.rule">
+        <field name="name">API notes de frais : modification de ses activités en brouillon</field>
+        <field name="model_id" ref="model_is_activite"/>
+        <field name="domain_force">[('state','=','brouillon'),('create_uid','=',user.id)]</field>
+        <field name="groups" eval="[(6,0,[ref('is_api_notes_de_frais_group')])]"/>
+        <field name="perm_create" eval="0" />
+        <field name="perm_read"   eval="0" />
+        <field name="perm_write"  eval="1" />
+        <field name="perm_unlink" eval="0" />
+    </record>
+
 
 </odoo>

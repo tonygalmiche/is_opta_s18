@@ -33,7 +33,7 @@
         <field name="category_id" ref="is_contacts_category"/>
     </record>
 
-    <!-- Comptes dédiés aux clés d'API : "API back-office" implique "API lecture" (liste de choix) -->
+    <!-- Comptes dédiés aux clés d'API : "API back-office" et "API notes de frais" impliquent "API lecture" -->
     <record model="ir.module.category" id="is_api_category">
         <field name="name">API</field>
         <field name="description">Comptes dédiés aux clés d'API</field>
@@ -43,10 +43,18 @@
         <field name="name">API lecture</field>
         <field name="comment">Lecture seule (affaires, activités, temps, contacts, factures, articles)</field>
         <field name="category_id" ref="is_api_category"/>
+        <!-- Durée maximale des clés d'API : 1 an (base.group_user : 90 jours) -->
+        <field name="api_key_duration">365</field>
     </record>
     <record model="res.groups" id="is_api_back_office_group">
         <field name="name">API back-office</field>
         <field name="comment">API lecture + création, modification et suppression de ses brouillons de factures et avoirs clients</field>
+        <field name="category_id" ref="is_api_category"/>
+        <field name="implied_ids" eval="[Command.link(ref('is_api_lecture_group'))]"/>
+    </record>
+    <record model="res.groups" id="is_api_notes_de_frais_group">
+        <field name="name">API notes de frais</field>
+        <field name="comment">API lecture + notes de frais en brouillon (tous consultants), lignes, pièces jointes, activités en brouillon</field>
         <field name="category_id" ref="is_api_category"/>
         <field name="implied_ids" eval="[Command.link(ref('is_api_lecture_group'))]"/>
     </record>
