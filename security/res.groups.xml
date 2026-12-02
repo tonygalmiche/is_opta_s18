@@ -22,4 +22,14 @@
         <field name="comment"></field>
         <field name="category_id" ref="is_administratif_category"/>
     </record>
+
+    <!-- Groupe standard "Création de contact" : catégorie pour qu'il soit visible hors mode développeur -->
+    <record model="ir.module.category" id="is_contacts_category">
+        <field name="name">Contacts</field>
+        <field name="description">Contacts</field>
+        <field name="sequence">7</field>
+    </record>
+    <record model="res.groups" id="base.group_partner_manager">
+        <field name="category_id" ref="is_contacts_category"/>
+    </record>
  </odoo>

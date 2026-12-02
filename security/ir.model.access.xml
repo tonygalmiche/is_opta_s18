@@ -1,16 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
 
-    <!-- res.partner -->
-    <record id="is_res_partner_access"  model="ir.model.access" >
-        <field name="name">Accès complet pour tout le monde</field>
-        <field name="model_id"    eval="ref('model_res_partner')"/>
-        <field name="group_id"    eval="ref('base.group_user')"/>
-        <field name="perm_read"   eval="True"/>
-        <field name="perm_write"  eval="True"/>
-        <field name="perm_unlink" eval="True"/>
-        <field name="perm_create" eval="True"/>
-    </record>
+    <!-- res.partner : plus d'accès complet pour base.group_user (is_res_partner_access supprimé) -->
+    <!-- Écriture sur les contacts : groupe standard "Création de contact" (base.group_partner_manager) -->
 
 
     <!-- Table : is_type_societe -->
