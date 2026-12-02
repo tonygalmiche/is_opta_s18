@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 from odoo import api, fields, models, _                         # type: ignore
-from odoo.exceptions import ValidationError,UserError           # type: ignore
+from odoo.exceptions import ValidationError,UserError,AccessError  # type: ignore
 from odoo.addons.account.models.chart_template import template  # type: ignore
 from markupsafe import Markup
 
@@ -140,6 +140,9 @@ class AccountInvoice(models.Model):
         return super().create(vals_list)
 
     def write(self, vals):
+        #** Comptes API : pas de changement d'état (diffusion, validation par write direct)
+        if 'state' in vals and not self.env.su and self.env.user.has_group('is_opta_s18.is_api_lecture_group'):
+            raise AccessError(_("Les comptes API ne peuvent pas changer l'état d'une facture."))
         if vals.get('is_ref_engagement'):
             vals['ref'] = vals['is_ref_engagement']
         return super().write(vals)
