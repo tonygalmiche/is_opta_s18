@@ -192,7 +192,7 @@ class IsFrais(models.Model):
             }
             email=self.env['mail.mail'].sudo().create(vals)
             if email:
-                self.env['mail.mail'].sudo().send(email)
+                email.send()
 
 
     def creer_notification(self, subject):

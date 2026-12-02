@@ -246,7 +246,7 @@ class IsActivite(models.Model):
             }
             email=self.env['mail.mail'].sudo().create(vals)
             if email:
-                self.env['mail.mail'].sudo().send(email)
+                email.send()
 
 
     def vers_diffuse(self):
