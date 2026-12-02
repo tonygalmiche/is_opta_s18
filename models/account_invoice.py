@@ -174,9 +174,9 @@ class AccountInvoice(models.Model):
                 'notification'  : True,
                 'message_type'  : 'comment',
             }
-            email=self.env['mail.mail'].create(vals)
+            email=self.env['mail.mail'].sudo().create(vals)
             if email:
-                self.env['mail.mail'].send(email)
+                self.env['mail.mail'].sudo().send(email)
 
 
     def vers_diffuse_action(self):

@@ -599,7 +599,7 @@ class IsAffaire(models.Model):
                 # 'notification'  : True,
                 'message_type'  : 'comment',
             }
-            email=self.env['mail.mail'].create(vals)
+            email=self.env['mail.mail'].sudo().create(vals)
 
     # -- Attachments helpers -------------------------------------------------
     def _link_attachments_to_self(self):
