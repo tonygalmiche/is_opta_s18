@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 from odoo import api, fields, models, _          # type: ignore
-from odoo.exceptions import ValidationError      # type: ignore
+from odoo.exceptions import ValidationError, AccessError  # type: ignore
 from odoo.addons import decimal_precision as dp  # type: ignore
 
 
@@ -147,6 +147,12 @@ class IsFrais(models.Model):
         # Lier les PJ aux enregistrements créés
         #records._link_justificatifs_to_record()
         return records
+
+    def write(self, vals):
+        #** Comptes API : pas de changement d'état (diffusion, validation)
+        if 'state' in vals and not self.env.su and self.env.user.has_group('is_opta_s18.is_api_lecture_group'):
+            raise AccessError(_("Les comptes API ne peuvent pas changer l'état d'une note de frais."))
+        return super().write(vals)
 
     # def write(self, vals):
     #     res = super().write(vals)
