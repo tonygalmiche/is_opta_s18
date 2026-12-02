@@ -634,4 +634,43 @@
     </record> -->
 
 
+    <!-- Disponibilités : is_dispo_user_mois (droit d'accès 1111 pour base.group_user dans ir.model.access.csv) -->
+    <record id="is_dispo_user_mois_administratif_rule" model="ir.rule">
+        <field name="name">Accès complet pour le groupe 'Administratif'</field>
+        <field name="model_id" ref="model_is_dispo_user_mois"/>
+        <field name="domain_force">[]</field>
+        <field name="groups" eval="[(6,0,[
+            ref('is_administratif_group'),
+        ])]"/>
+        <field name="perm_create" eval="1" />
+        <field name="perm_read"   eval="1" />
+        <field name="perm_write"  eval="1" />
+        <field name="perm_unlink" eval="1" />
+    </record>
+    <record id="is_dispo_user_mois_utilisateur_rule" model="ir.rule">
+        <field name="name">Accès complet à ses propres disponibilités</field>
+        <field name="model_id" ref="model_is_dispo_user_mois"/>
+        <field name="domain_force">[('user_id','=',user.id)]</field>
+        <field name="groups" eval="[(6,0,[
+            ref('base.group_user'),
+        ])]"/>
+        <field name="perm_create" eval="1" />
+        <field name="perm_read"   eval="1" />
+        <field name="perm_write"  eval="1" />
+        <field name="perm_unlink" eval="1" />
+    </record>
+    <record id="is_dispo_user_mois_consultation_rule" model="ir.rule">
+        <field name="name">Accès en consultation pour tout le monde</field>
+        <field name="model_id" ref="model_is_dispo_user_mois"/>
+        <field name="domain_force">[]</field>
+        <field name="groups" eval="[(6,0,[
+            ref('base.group_user'),
+        ])]"/>
+        <field name="perm_create" eval="0" />
+        <field name="perm_read"   eval="1" />
+        <field name="perm_write"  eval="0" />
+        <field name="perm_unlink" eval="0" />
+    </record>
+
+
 </odoo>
