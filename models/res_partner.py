@@ -16,7 +16,7 @@ class ResPartner(models.Model):
     is_type_societe_id              = fields.Many2one('is.type.societe', 'Type de société', tracking=True)
     is_compte_auxilaire_client      = fields.Char("Compte auxilaire client", tracking=True)
     is_compte_auxilaire_fournisseur = fields.Char("Compte auxilaire fournisseur", tracking=True)
-    is_dynacase_ids                 = fields.Many2many('is.dynacase', 'res_partner_dynacase_rel', 'doc_id', 'dynacase_id', 'Ids Dynacase', readonly=True)
+    is_dynacase_ids                 = fields.Many2many('is.dynacase', 'res_partner_dynacase_rel', 'doc_id', 'dynacase_id', 'Ids Dynacase', readonly=True, groups="base.group_system", copy=False)
     is_evaluation = fields.Selection([
             ('tres_satisfaisant','Très satisfaisant'),
             ('satisfaisant'     ,'Satisfaisant'),

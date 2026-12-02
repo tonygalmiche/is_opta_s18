@@ -183,7 +183,7 @@ class IsActivite(models.Model):
             ('diffuse'  , u'Diffusé'),
             ('valide'   , u'Validé'),
         ], u"État", index=True, default='brouillon',tracking=True)
-    is_dynacase_ids = fields.Many2many('is.dynacase', 'is_activite_dynacase_rel', 'doc_id', 'dynacase_id', 'Ids Dynacase', readonly=True)
+    is_dynacase_ids = fields.Many2many('is.dynacase', 'is_activite_dynacase_rel', 'doc_id', 'dynacase_id', 'Ids Dynacase', readonly=True, groups="base.group_system", copy=False)
     active          = fields.Boolean("Activité active", default=True,tracking=True)
     rec_name       = fields.Char("Nom de l'activité", compute='_compute_rec_name', readonly=True, store=True,tracking=True)
 

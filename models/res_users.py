@@ -27,7 +27,7 @@ class ResUsers(models.Model):
     is_initiales          = fields.Char('Initiales pour Chrono')
     is_compte_general     = fields.Char('Compte général')
     is_google_agenda_ical = fields.Text('Adresse privée iCal Google Agenda')
-    is_dynacase_ids       = fields.Many2many('is.dynacase', 'res_users_dynacase_rel', 'doc_id', 'dynacase_id', 'Ids Dynacase', readonly=True)
+    is_dynacase_ids       = fields.Many2many('is.dynacase', 'res_users_dynacase_rel', 'doc_id', 'dynacase_id', 'Ids Dynacase', readonly=True, groups="base.group_system", copy=False)
     is_nb_jours             = fields.Integer('Nombre de jours travaillables par an')
     is_salaire_an           = fields.Integer('Salaire brut chargé par an')
     is_salaire_jour         = fields.Float('Salaire journalier', digits=(14,2), compute='_compute_is_salaire_jour', readonly=True, store=True)

@@ -492,7 +492,7 @@ class IsAffaire(models.Model):
     reste_encaissement = fields.Float('Reste à encaisser' , digits=(14,2), compute='_compute_total_facure', readonly=True, store=False)
     ecart_previsionnel_facture = fields.Float("Ecart prévisionnel-facturé", digits=(14,2), compute='_compute_total_facure', readonly=True, store=False)
 
-    is_dynacase_ids    = fields.Many2many('is.dynacase', 'is_affaire_dynacase_rel', 'doc_id', 'dynacase_id', 'Ids Dynacase', readonly=True)
+    is_dynacase_ids    = fields.Many2many('is.dynacase', 'is_affaire_dynacase_rel', 'doc_id', 'dynacase_id', 'Ids Dynacase', readonly=True, groups="base.group_system", copy=False)
     active             = fields.Boolean("Affaire active", default=True, tracking=True)
     rec_name           = fields.Char("Nom de l'activité", compute='_compute_rec_name', readonly=True, store=True, tracking=True)
     alerte             = fields.Text("Alerte", compute='_compute_alerte', readonly=True, store=False)
