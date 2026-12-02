@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 from odoo import api, fields, models, _      # type: ignore
-from odoo.exceptions import ValidationError  # type: ignore
+from odoo.exceptions import ValidationError, AccessError  # type: ignore
 
 
 class IsTypeIntervention(models.Model):
@@ -565,8 +565,16 @@ class IsAffaire(models.Model):
     #     return res
 
 
+    def _is_api_check(self):
+        #** Comptes API : aucune écriture (une règle de refus serait inopérante,
+        #** car additionnée aux règles de base.group_user)
+        if not self.env.su and self.env.user.has_group('is_opta_s18.is_api_lecture_group'):
+            raise AccessError(_("Les comptes API ne peuvent pas modifier les affaires."))
+
+
     @api.model_create_multi
     def create(self, vals_list):
+        self._is_api_check()
         for vals in vals_list:
             vals['name'] = self.env['ir.sequence'].next_by_code('is.affaire')
         records = super().create(vals_list)
@@ -616,12 +624,17 @@ class IsAffaire(models.Model):
                     to_fix.write({'res_model': self._name, 'res_id': obj.id})
 
     def write(self, vals):
+        self._is_api_check()
         res = super().write(vals)
         # Si des M2M ont pu être modifiés, normaliser.
         fields_touched = set(vals.keys())
         if {'proposition_ids', 'convention_ids'} & fields_touched:
             self._link_attachments_to_self()
         return res
+
+    def unlink(self):
+        self._is_api_check()
+        return super().unlink()
 
     def action_reparer_attachments(self):
         """Action serveur pour réparer les PJ: force res_model/res_id = is.affaire / id

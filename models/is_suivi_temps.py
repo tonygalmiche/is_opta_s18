@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 from odoo import api, fields, models, _  # type: ignore
+from odoo.exceptions import AccessError  # type: ignore
 import datetime
 
 
@@ -149,6 +150,26 @@ class IsSuiviTemps(models.Model):
     #     for obj in self:
     #         result.append((obj.id, '['+str(obj.date_activite)+'] '+str(obj.activite_id.nature_activite)))
     #     return result
+
+
+    def _is_api_check(self):
+        #** Comptes API : aucune écriture (une règle de refus serait inopérante,
+        #** car additionnée à la règle de base.group_user sur les activités en brouillon)
+        if not self.env.su and self.env.user.has_group('is_opta_s18.is_api_lecture_group'):
+            raise AccessError(_("Les comptes API ne peuvent pas modifier le suivi du temps."))
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        self._is_api_check()
+        return super().create(vals_list)
+
+    def write(self, vals):
+        self._is_api_check()
+        return super().write(vals)
+
+    def unlink(self):
+        self._is_api_check()
+        return super().unlink()
 
 
     def copie_suivi_temps_action(self):

@@ -673,4 +673,155 @@
     </record>
 
 
+    <!-- ========== Comptes API ========== -->
+
+    <!-- API lecture : lecture de toutes les activités (base.group_user ne lit que les siennes) -->
+    <record id="is_api_lecture_activite_rule" model="ir.rule">
+        <field name="name">API lecture : consultation de toutes les activités</field>
+        <field name="model_id" ref="model_is_activite"/>
+        <field name="domain_force">[(1,'=',1)]</field>
+        <field name="groups" eval="[(6,0,[ref('is_api_lecture_group')])]"/>
+        <field name="perm_create" eval="0" />
+        <field name="perm_read"   eval="1" />
+        <field name="perm_write"  eval="0" />
+        <field name="perm_unlink" eval="0" />
+    </record>
+
+    <!-- API lecture : aucune écriture sur les modèles écrivables par base.group_user sans règle
+         (efficace car aucune autre règle de groupe sur ces modèles) -->
+    <record id="is_api_lecture_affaire_intervenant_rule" model="ir.rule">
+        <field name="name">API lecture : aucune modification</field>
+        <field name="model_id" ref="model_is_affaire_intervenant"/>
+        <field name="domain_force">[(0,'=',1)]</field>
+        <field name="groups" eval="[(6,0,[ref('is_api_lecture_group')])]"/>
+        <field name="perm_create" eval="1" />
+        <field name="perm_read"   eval="0" />
+        <field name="perm_write"  eval="1" />
+        <field name="perm_unlink" eval="1" />
+    </record>
+    <record id="is_api_lecture_affaire_phase_rule" model="ir.rule">
+        <field name="name">API lecture : aucune modification</field>
+        <field name="model_id" ref="model_is_affaire_phase"/>
+        <field name="domain_force">[(0,'=',1)]</field>
+        <field name="groups" eval="[(6,0,[ref('is_api_lecture_group')])]"/>
+        <field name="perm_create" eval="1" />
+        <field name="perm_read"   eval="0" />
+        <field name="perm_write"  eval="1" />
+        <field name="perm_unlink" eval="1" />
+    </record>
+    <record id="is_api_lecture_affaire_phase_activite_rule" model="ir.rule">
+        <field name="name">API lecture : aucune modification</field>
+        <field name="model_id" ref="model_is_affaire_phase_activite"/>
+        <field name="domain_force">[(0,'=',1)]</field>
+        <field name="groups" eval="[(6,0,[ref('is_api_lecture_group')])]"/>
+        <field name="perm_create" eval="1" />
+        <field name="perm_read"   eval="0" />
+        <field name="perm_write"  eval="1" />
+        <field name="perm_unlink" eval="1" />
+    </record>
+    <record id="is_api_lecture_affaire_taux_journalier_rule" model="ir.rule">
+        <field name="name">API lecture : aucune modification</field>
+        <field name="model_id" ref="model_is_affaire_taux_journalier"/>
+        <field name="domain_force">[(0,'=',1)]</field>
+        <field name="groups" eval="[(6,0,[ref('is_api_lecture_group')])]"/>
+        <field name="perm_create" eval="1" />
+        <field name="perm_read"   eval="0" />
+        <field name="perm_write"  eval="1" />
+        <field name="perm_unlink" eval="1" />
+    </record>
+    <record id="is_api_lecture_affaire_forfait_jour_rule" model="ir.rule">
+        <field name="name">API lecture : aucune modification</field>
+        <field name="model_id" ref="model_is_affaire_forfait_jour"/>
+        <field name="domain_force">[(0,'=',1)]</field>
+        <field name="groups" eval="[(6,0,[ref('is_api_lecture_group')])]"/>
+        <field name="perm_create" eval="1" />
+        <field name="perm_read"   eval="0" />
+        <field name="perm_write"  eval="1" />
+        <field name="perm_unlink" eval="1" />
+    </record>
+    <record id="is_api_lecture_affaire_vendue_par_rule" model="ir.rule">
+        <field name="name">API lecture : aucune modification</field>
+        <field name="model_id" ref="model_is_affaire_vendue_par"/>
+        <field name="domain_force">[(0,'=',1)]</field>
+        <field name="groups" eval="[(6,0,[ref('is_api_lecture_group')])]"/>
+        <field name="perm_create" eval="1" />
+        <field name="perm_read"   eval="0" />
+        <field name="perm_write"  eval="1" />
+        <field name="perm_unlink" eval="1" />
+    </record>
+    <record id="is_api_lecture_suivi_production_affaire_rule" model="ir.rule">
+        <field name="name">API lecture : aucune modification</field>
+        <field name="model_id" ref="model_is_suivi_production_affaire"/>
+        <field name="domain_force">[(0,'=',1)]</field>
+        <field name="groups" eval="[(6,0,[ref('is_api_lecture_group')])]"/>
+        <field name="perm_create" eval="1" />
+        <field name="perm_read"   eval="0" />
+        <field name="perm_write"  eval="1" />
+        <field name="perm_unlink" eval="1" />
+    </record>
+    <record id="is_api_lecture_suivi_production_affaire_line_rule" model="ir.rule">
+        <field name="name">API lecture : aucune modification</field>
+        <field name="model_id" ref="model_is_suivi_production_affaire_line"/>
+        <field name="domain_force">[(0,'=',1)]</field>
+        <field name="groups" eval="[(6,0,[ref('is_api_lecture_group')])]"/>
+        <field name="perm_create" eval="1" />
+        <field name="perm_read"   eval="0" />
+        <field name="perm_write"  eval="1" />
+        <field name="perm_unlink" eval="1" />
+    </record>
+    <record id="is_api_lecture_analyse_acr_rule" model="ir.rule">
+        <field name="name">API lecture : aucune modification</field>
+        <field name="model_id" ref="model_is_analyse_acr"/>
+        <field name="domain_force">[(0,'=',1)]</field>
+        <field name="groups" eval="[(6,0,[ref('is_api_lecture_group')])]"/>
+        <field name="perm_create" eval="1" />
+        <field name="perm_read"   eval="0" />
+        <field name="perm_write"  eval="1" />
+        <field name="perm_unlink" eval="1" />
+    </record>
+
+    <!-- API back-office : factures et avoirs clients en brouillon
+         (création ; modification et suppression : seulement ceux qu'il a créés) -->
+    <record id="is_api_back_office_move_create_rule" model="ir.rule">
+        <field name="name">API back-office : création de factures et avoirs clients en brouillon</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="domain_force">[('state','=','draft'),('move_type','in',('out_invoice','out_refund'))]</field>
+        <field name="groups" eval="[(6,0,[ref('is_api_back_office_group')])]"/>
+        <field name="perm_create" eval="1" />
+        <field name="perm_read"   eval="0" />
+        <field name="perm_write"  eval="0" />
+        <field name="perm_unlink" eval="0" />
+    </record>
+    <record id="is_api_back_office_move_write_rule" model="ir.rule">
+        <field name="name">API back-office : modification et suppression de ses brouillons</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="domain_force">[('state','=','draft'),('move_type','in',('out_invoice','out_refund')),('create_uid','=',user.id)]</field>
+        <field name="groups" eval="[(6,0,[ref('is_api_back_office_group')])]"/>
+        <field name="perm_create" eval="0" />
+        <field name="perm_read"   eval="0" />
+        <field name="perm_write"  eval="1" />
+        <field name="perm_unlink" eval="1" />
+    </record>
+    <record id="is_api_back_office_move_line_create_rule" model="ir.rule">
+        <field name="name">API back-office : création de lignes de factures et avoirs clients en brouillon</field>
+        <field name="model_id" ref="account.model_account_move_line"/>
+        <field name="domain_force">[('move_id.state','=','draft'),('move_id.move_type','in',('out_invoice','out_refund'))]</field>
+        <field name="groups" eval="[(6,0,[ref('is_api_back_office_group')])]"/>
+        <field name="perm_create" eval="1" />
+        <field name="perm_read"   eval="0" />
+        <field name="perm_write"  eval="0" />
+        <field name="perm_unlink" eval="0" />
+    </record>
+    <record id="is_api_back_office_move_line_write_rule" model="ir.rule">
+        <field name="name">API back-office : modification et suppression des lignes de ses brouillons</field>
+        <field name="model_id" ref="account.model_account_move_line"/>
+        <field name="domain_force">[('move_id.state','=','draft'),('move_id.move_type','in',('out_invoice','out_refund')),('move_id.create_uid','=',user.id)]</field>
+        <field name="groups" eval="[(6,0,[ref('is_api_back_office_group')])]"/>
+        <field name="perm_create" eval="0" />
+        <field name="perm_read"   eval="0" />
+        <field name="perm_write"  eval="1" />
+        <field name="perm_unlink" eval="1" />
+    </record>
+
+
 </odoo>

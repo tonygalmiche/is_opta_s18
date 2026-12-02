@@ -32,4 +32,22 @@
     <record model="res.groups" id="base.group_partner_manager">
         <field name="category_id" ref="is_contacts_category"/>
     </record>
+
+    <!-- Comptes dédiés aux clés d'API : "API back-office" implique "API lecture" (liste de choix) -->
+    <record model="ir.module.category" id="is_api_category">
+        <field name="name">API</field>
+        <field name="description">Comptes dédiés aux clés d'API</field>
+        <field name="sequence">7</field>
+    </record>
+    <record model="res.groups" id="is_api_lecture_group">
+        <field name="name">API lecture</field>
+        <field name="comment">Lecture seule (affaires, activités, temps, contacts, factures, articles)</field>
+        <field name="category_id" ref="is_api_category"/>
+    </record>
+    <record model="res.groups" id="is_api_back_office_group">
+        <field name="name">API back-office</field>
+        <field name="comment">API lecture + création, modification et suppression de ses brouillons de factures et avoirs clients</field>
+        <field name="category_id" ref="is_api_category"/>
+        <field name="implied_ids" eval="[Command.link(ref('is_api_lecture_group'))]"/>
+    </record>
  </odoo>
