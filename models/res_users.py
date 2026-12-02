@@ -40,6 +40,11 @@ class ResUsers(models.Model):
         for obj in self:
             obj.is_can_edit_taux = (obj.id == self.env.uid) or is_erp_manager
 
+    def _rpc_api_keys_only(self):
+        #** API (XML-RPC, JSON-RPC) : clés d'API seulement, mot de passe refusé
+        #** (essais de mots de passe par l'API non vus par fail2ban : pas d'IP dans le journal)
+        return True
+
 
     # @api.model
     # def create(self, vals):
