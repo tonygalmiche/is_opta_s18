@@ -117,7 +117,7 @@ class is_export_compta_ana(models.Model):
                         if l.refacturable!='oui':
                             compte_general = (l.product_id.property_account_expense_id.code or '')
                         else:
-                            compte_general = '467100'
+                            compte_general = '460100'
                         #*******************************************************
 
 
@@ -344,7 +344,7 @@ class is_export_compta_ana(models.Model):
 
 
                     #** Frais refacturés ***************************************
-                    comptes_au_forfait=['791000','791100','791110']
+                    comptes_au_forfait=['791000','791100','791110','708810']
                     refacture=0
                     for line in invoice.invoice_line_ids:
                         if line.is_frais_id and line.account_id.code not in comptes_au_forfait:
@@ -357,7 +357,7 @@ class is_export_compta_ana(models.Model):
                             'type_ecriture'   : 'G',
                             'date_facture'    : invoice.invoice_date,
                             'journal'         : journal,
-                            'general'         : '467100',
+                            'general'         : '460100',
                             'sens'            : 'C',
                             'montant'         : refacture,
                             'libelle'         : invoice.partner_id.name,
