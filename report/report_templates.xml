@@ -5,6 +5,8 @@
             <div class="d-flex justify-content-between align-items-center mb-2">
                 <img t-if="company.logo" t-att-src="image_data_uri(company.logo)" alt="Logo" style="max-height: 30mm;"/>
             </div>
+            <!-- vide : attendu par account_edi_ubl_cii.layout_invoices_generated_by_odoo (sinon -u d'account en échec) -->
+            <div name="company_address"/>
         </div>
         <t t-set="layout_background_url"
            t-value="'data:image/png;base64,%s' % company.layout_background_image.decode('utf-8') if company.layout_background_image and company.layout_background == 'Custom' else
